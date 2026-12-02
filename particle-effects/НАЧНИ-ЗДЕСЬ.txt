@@ -1,0 +1,28 @@
+PARTICLE EFFECTS — ПАКЕТ ДЛЯ СБОРКИ И УСТАНОВКИ
+Minecraft / Paper 1.21.11
+
+ВАЖНО: внутри ZIP лежит исходный проект, а не готовый .jar. В среде, где был собран архив, нет JDK и Maven, поэтому проверить и вложить собранный JAR невозможно.
+
+1. На компьютере установите JDK 21 и Maven 3.9+.
+2. Распакуйте этот архив.
+3. Windows: запустите build.bat
+   Linux/macOS: запустите ./build.sh
+4. Собранный плагин появится в target/ParticleEffects-1.0.0.jar.
+5. Скопируйте этот JAR в папку plugins/ сервера Paper 1.21.11 и перезапустите сервер.
+
+Автоматическая копия в каталог сервера:
+Windows: build.bat "D:\путь\к\серверу"
+Linux/macOS: ./build.sh /путь/к/серверу
+
+Зависимости сервера:
+- LuckPerms 5.x — обязателен. Если его нет, ParticleEffects не загрузится.
+- EssentialsX — необязателен; нужен для обнаружения vanish через Essentials.
+- Сервер должен работать на Java 21 и совместимом Paper 1.21.11.
+
+JAR LuckPerms и EssentialsX в пакет не вложены: сервер уже использует LuckPerms, а EssentialsX указывается как необязательная интеграция. Пакет включает исходный код, plugin.yml, конфиги, README и скрипты сборки.
+
+Пример после установки (консоль сервера или оператор):
+/effects givegroup admin flame always
+/effects givegroup creator rainbow always
+
+Подробная инструкция и остальные команды находятся в README.md.
