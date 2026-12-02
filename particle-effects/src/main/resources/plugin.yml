@@ -1,0 +1,186 @@
+name: ParticleEffects
+version: '1.0.0'
+main: com.particleeffects.ParticleEffectsPlugin
+api-version: '1.21'
+description: 'Эффекты из частиц: постоянная аура, при входе/выходе/vanish/смерти. Меню, выдача игрокам и группам (LuckPerms).'
+authors: [ParticleEffects]
+depend: [LuckPerms]
+softdepend: [Essentials, SuperVanish, PremiumVanish, Vault]
+
+commands:
+  effects:
+    description: 'Открыть меню эффектов или управлять эффектами'
+    usage: '/effects [always|join|quit|vanish|death|set|give|remove|clear|list|givegroup|removegroup|groups|vanish|preview|reload|help]'
+    permission: particleeffects.use
+    aliases: [effect, fx, peffects, peffect]
+
+permissions:
+  particleeffects.use:
+    description: 'Открывать меню эффектов и выбирать себе эффект'
+    default: true
+  particleeffects.admin:
+    description: 'Полный доступ: выдавать/убирать эффекты другим игрокам, reload, givegroup'
+    default: op
+  particleeffects.give:
+    description: 'Выдавать эффекты другим игрокам (/effects give)'
+    default: op
+  particleeffects.remove:
+    description: 'Убирать эффекты у других игроков (/effects remove, /clear)'
+    default: op
+  particleeffects.givegroup:
+    description: 'Выдавать эффекты группе (LuckPerms) (/effects givegroup)'
+    default: op
+  particleeffects.reload:
+    description: 'Перезагружать конфиг (/effects reload)'
+    default: op
+  particleeffects.list:
+    description: 'Смотреть список эффектов игрока (/effects list)'
+    default: op
+  particleeffects.preview:
+    description: 'Предпросмотр эффекта (/effects preview)'
+    default: true
+  particleeffects.vanish:
+    description: 'Назначать vanish-эффект (/effects vanish)'
+    default: op
+
+  # Права на конкретные триггеры (когда срабатывает эффект)
+  particleeffects.trigger.always:
+    description: 'Доступ к постоянному эффекту (всегда с игроком)'
+    default: false
+  particleeffects.trigger.join:
+    description: 'Доступ к эффекту при входе на сервер'
+    default: false
+  particleeffects.trigger.quit:
+    description: 'Доступ к эффекту при выходе с сервера'
+    default: false
+  particleeffects.trigger.vanish:
+    description: 'Доступ к эффекту при входе в vanish'
+    default: false
+  particleeffects.trigger.death:
+    description: 'Доступ к эффекту при смерти'
+    default: false
+
+  # Права на конкретные эффекты (примеры, полный список — в README)
+  particleeffects.effect.flame:
+    description: 'Эффект: Огненная аура'
+    default: false
+  particleeffects.effect.soul_fire:
+    description: 'Эффект: Душевный огонь'
+    default: false
+  particleeffects.effect.smoke:
+    description: 'Эффект: Дым'
+    default: false
+  particleeffects.effect.heart:
+    description: 'Эффект: Сердца'
+    default: false
+  particleeffects.effect.rainbow:
+    description: 'Эффект: Радуга'
+    default: false
+  particleeffects.effect.dragon:
+    description: 'Эффект: Дыхание дракона'
+    default: false
+  particleeffects.effect.end_rod:
+    description: 'Эффект: Звёзды'
+    default: false
+  particleeffects.effect.enchant:
+    description: 'Эффект: Магия'
+    default: false
+  particleeffects.effect.portal:
+    description: 'Эффект: Портал'
+    default: false
+  particleeffects.effect.snow:
+    description: 'Эффект: Снежинки'
+    default: false
+  particleeffects.effect.rain:
+    description: 'Эффект: Дождь'
+    default: false
+  particleeffects.effect.electric:
+    description: 'Эффект: Молния / Искра'
+    default: false
+  particleeffects.effect.trail:
+    description: 'Эффект: След'
+    default: false
+  particleeffects.effect.note:
+    description: 'Эффект: Музыка'
+    default: false
+  particleeffects.effect.slime:
+    description: 'Эффект: Слизь'
+    default: false
+  particleeffects.effect.witch:
+    description: 'Эффект: Ведьма'
+    default: false
+  particleeffects.effect.happy:
+    description: 'Эффект: Счастье / Ангел'
+    default: false
+  particleeffects.effect.angry:
+    description: 'Эффект: Злость'
+    default: false
+  particleeffects.effect.redstone:
+    description: 'Эффект: Красный камень'
+    default: false
+  particleeffects.effect.glow:
+    description: 'Эффект: Свечение'
+    default: false
+  particleeffects.effect.dust:
+    description: 'Эффект: Пыль'
+    default: false
+  particleeffects.effect.lava:
+    description: 'Эффект: Лава'
+    default: false
+  particleeffects.effect.bubble:
+    description: 'Эффект: Пузыри'
+    default: false
+  particleeffects.effect.ink:
+    description: 'Эффект: Чернила'
+    default: false
+  particleeffects.effect.leaves:
+    description: 'Эффект: Листья'
+    default: false
+  particleeffects.effect.cherry:
+    description: 'Эффект: Цветы сакуры'
+    default: false
+  particleeffects.effect.splash:
+    description: 'Эффект: Всплеск воды'
+    default: false
+  particleeffects.effect.totem:
+    description: 'Эффект: Тотем'
+    default: false
+  particleeffects.effect.sweep:
+    description: 'Эффект: Взмах'
+    default: false
+  particleeffects.effect.crit:
+    description: 'Эффект: Крит'
+    default: false
+  particleeffects.effect.damage:
+    description: 'Эффект: Урон'
+    default: false
+  particleeffects.effect.mob_appearance:
+    description: 'Эффект: Появление моба'
+    default: false
+  particleeffects.effect.flash:
+    description: 'Эффект: Вспышка'
+    default: false
+  particleeffects.effect.soul:
+    description: 'Эффект: Душа'
+    default: false
+  particleeffects.effect.sculk:
+    description: 'Эффект: Скалк'
+    default: false
+  particleeffects.effect.vibration:
+    description: 'Эффект: Вибрация'
+    default: false
+  particleeffects.effect.fishing:
+    description: 'Эффект: Рыбалка'
+    default: false
+  particleeffects.effect.elder_guardian:
+    description: 'Эффект: Хранитель'
+    default: false
+  particleeffects.effect.drip_lava:
+    description: 'Эффект: Капли лавы'
+    default: false
+  particleeffects.effect.drip_water:
+    description: 'Эффект: Капли воды'
+    default: false
+  particleeffects.effect.campfire_smoke:
+    description: 'Эффект: Костровый дым'
+    default: false

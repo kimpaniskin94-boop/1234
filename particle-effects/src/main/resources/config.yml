@@ -1,0 +1,128 @@
+# ============================================================
+#  ParticleEffects — конфигурация
+#  Эффекты из ванильных частиц Minecraft 1.21.11
+# ============================================================
+
+# Префикс сообщений (поддерживаются цвета § и &#RRGGBB)
+prefix: "§6§lЭффекты §8| §r"
+
+# ---------- Общие настройки ----------
+settings:
+  # Интервал постоянной ауры в тиках (20 тиков = 1 секунда). 2 = плавно, 4 = экономнее
+  always-interval-ticks: 2
+  # Длительность burst-эффекта (вход/выход/vanish/смерть) в секундах
+  burst-duration-seconds: 5
+  # Интервал burst-эффекта в тиках
+  burst-interval-ticks: 2
+  # Показывать ли постоянную ауру, когда игрок в vanish (false = скрывать, чтобы не палить vanish)
+  always-show-in-vanish: false
+  # Показывать ли burst-эффект vanish другим игрокам (false = только самому игроку в vanish)
+  vanish-effect-visible-to-others: false
+  # Проверка vanish каждые N тиков (20 = каждую секунду)
+  vanish-check-interval-ticks: 20
+  # Если true — эффект в меню доступен только при наличии права particleeffects.effect.<id>.
+  # Если false — любой игрок с particleeffects.use может выбрать любой эффект.
+  # Для выдачи доступа группам используйте LuckPerms или /effects givegroup.
+  require-effect-permission: true
+  # Если true — эффекты группы из секции groups ниже перезаписывают эффекты игрока при входе.
+  # Если false — применяются только если у игрока ещё нет эффекта на этот триггер.
+  group-effects-overwrite: false
+# ---------- Меню (GUI) ----------
+gui:
+  main-title: "§6§lЭффекты §8| §fВыбери тип"
+  select-title: "§6§lЭффекты"
+  # Подпись в шапке меню выбора (строки lore)
+  select-header-lore:
+    - "§7Выбранный тип: §e%trigger%"
+    - "§7Нажми на эффект, чтобы выбрать его"
+    - "§7ПКМ — предпросмотр на 3 секунды"
+
+# ---------- Эффекты по группам ----------
+# Здесь можно заранее прописать, какие эффекты получают группы.
+# Группа определяется через LuckPerms:
+#   игрок состоит в группе "admin"  ->  при входе получит эффекты из секции admin ниже.
+# Также можно выдать эффект группе командой:
+#   /effects givegroup <группа> <эффект> [триггер]
+# Команда добавит права particleeffects.effect.<id> и particleeffects.trigger.<триггер>
+# в группу через LuckPerms API и запишет выбор сюда.
+#
+# Формат:
+#   <группа>:
+#     always: <id_эффекта>
+#     join: <id_эффекта>
+#     quit: <id_эффекта>
+#     vanish: <id_эффекта>
+#     death: <id_эффекта>
+#
+# Список id эффектов: flame, soul_fire, smoke, campfire_smoke, heart, happy, angry,
+# snow, rain, splash, enchant, portal, end_rod, dragon, electric, slime, witch,
+# note, redstone, rainbow, trail, leaves, cherry, dust, glow, bubble, ink,
+# lava, drip_lava, drip_water, sweep, totem, crit, damage, mob_appearance,
+# flash, soul, sculk, vibration, fishing, elder_guardian
+groups:
+  admin:
+    always: flame
+    join: end_rod
+    quit: smoke
+    vanish: soul_fire
+    death: totem
+  creator:
+    always: rainbow
+    join: dragon
+    quit: smoke
+    vanish: portal
+    death: flash
+  vip:
+    always: heart
+    join: happy
+    quit: smoke
+    vanish: end_rod
+  default:
+    # у всех игроков без группы — ничего не выдаём автоматически
+    # always: flame
+
+# ---------- Названия эффектов (можно поменять под себя) ----------
+# Ключ — id эффекта, значение — отображаемое имя в меню.
+# Если строки нет — используется имя по умолчанию из кода.
+effect-names:
+  flame: "§c§lОгненная аура"
+  soul_fire: "§b§lДушевный огонь"
+  smoke: "§7§lДым"
+  campfire_smoke: "§8§lКостровый дым"
+  heart: "§c§lСердца"
+  happy: "§a§lСчастье / Ангел"
+  angry: "§4§lЗлость"
+  snow: "§f§lСнежинки"
+  rain: "§9§lДождь"
+  splash: "§9§lВсплеск воды"
+  enchant: "§d§lМагия"
+  portal: "§5§lПортал"
+  end_rod: "§e§lЗвёзды"
+  dragon: "§5§lДыхание дракона"
+  electric: "§e§lМолния / Искра"
+  slime: "§a§lСлизь"
+  witch: "§5§lВедьма"
+  note: "§d§lМузыка"
+  redstone: "§c§lКрасный камень"
+  rainbow: "§f§lРадуга"
+  trail: "§b§lСлед"
+  leaves: "§a§lЛистья"
+  cherry: "§d§lЦветы сакуры"
+  dust: "§e§lПыль"
+  glow: "§e§lСвечение"
+  bubble: "§b§lПузыри"
+  ink: "§8§lЧернила"
+  lava: "§c§lЛава"
+  drip_lava: "§c§lКапли лавы"
+  drip_water: "§9§lКапли воды"
+  sweep: "§f§lВзмах"
+  totem: "§e§lТотем"
+  crit: "§f§lКрит"
+  damage: "§c§lУрон"
+  mob_appearance: "§5§lПоявление моба"
+  flash: "§f§lВспышка"
+  soul: "§b§lДуша"
+  sculk: "§5§lСкалк"
+  vibration: "§7§lВибрация"
+  fishing: "§9§lРыбалка"
+  elder_guardian: "§5§lХранитель"
