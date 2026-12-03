@@ -6,10 +6,19 @@
 USE master;
 GO
 
--- Если БД уже существует — удаляем для чистого старта
+-- Если БД уже существует — удаляем для чистого старта.
+-- Сначала переводим базу в OFFLINE: это разрывет все подключения и блокирует
+-- новые, поэтому DROP проходит даже при открытых вкладках таблиц в SSMS.
+-- Если всё же выпадет ошибка 3702 — закрой ВСЕ вкладки с таблицами (dbo.Clients,
+-- dbo.Rentals и т.п.) и лишние окна запросов, после чего повтори запуск.
 IF DB_ID('PhotoVideoRentalDB') IS NOT NULL
 BEGIN
-    ALTER DATABASE PhotoVideoRentalDB SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
+    ALTER DATABASE PhotoVideoRentalDB SET OFFLINE WITH ROLLBACK IMMEDIATE;
+END
+GO
+
+IF DB_ID('PhotoVideoRentalDB') IS NOT NULL
+BEGIN
     DROP DATABASE PhotoVideoRentalDB;
 END
 GO
