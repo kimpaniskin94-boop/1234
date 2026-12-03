@@ -29,6 +29,17 @@
 - «Не удаётся открыть устройство резервного копирования»: проверь, что папка существует,
   и что путь в BACKUP/RESTORE совпадает. Файл .bak пишет служба SQL Server, а не SSMS.
 - После RESTORE база «пропала» из Обозревателя: правый клик по серверу → «Обновить».
+- **Msg 5170 «файл уже существует»** при создании базы: на диске остались осиротевшие
+  файлы .mdf/.ldf от прошлого неудачного создания или удаления. Лечение:
+  `Win+R` → `services.msc` → останови «SQL Server (SQLEXPRESS)» → удали из папки DATA
+  (путь указан в тексте ошибки) файлы `PhotoVideoRentalDB.mdf` и `PhotoVideoRentalDB_log.ldf`
+  → запусти службу → повтори запуск `01-create-and-fill.sql`.
+- **После ошибки создания базы появились «(затронуто записей: 5)»**: скрипт продолжил
+  работу в master и создал там свои таблицы. Проверь: `USE master; SELECT name FROM
+  sys.tables WHERE name IN ('Clients','Equipment','EquipmentCategories','Rentals',
+  'RentalItems','Payments','Maintenance');` и если список непустой — удали эти таблицы
+  в порядке Maintenance → RentalItems → Payments → Rentals → Equipment →
+  EquipmentCategories → Clients.
 
 ## Вывод для отчёта (своими словами)
 После восстановления из полного бэкапа база возвращается в состояние на момент его создания:

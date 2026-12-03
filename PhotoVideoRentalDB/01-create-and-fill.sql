@@ -23,11 +23,26 @@ BEGIN
 END
 GO
 
+-- Если здесь выпадет Msg 5170 «файл уже существует»: на диске остались
+-- осиротевшие файлы .mdf/.ldf от прошлого неудачного создания или удаления.
+-- См. README, раздел «Если что-то пошло не так» — удали файлы и повтори.
+
 CREATE DATABASE PhotoVideoRentalDB;
 GO
 
+-- ----------------------------------------------------------------------------
+-- Переключаемся на базу. Если её не создалось, следующий запрос выдаст 911 —
+-- это не страшно: следующий же блок это увидит и остановит скрипт (RETURN),
+-- чтобы таблицы НЕ создались в master.
+-- ----------------------------------------------------------------------------
 USE PhotoVideoRentalDB;
 GO
+
+IF DB_ID('PhotoVideoRentalDB') IS NULL
+BEGIN
+    RAISERROR(N'STOP: база данных "PhotoVideoRentalDB" не создана. Исправь ошибки выше и перезапусти скрипт.', 16, 1);
+    RETURN;
+END
 
 -- ----------------------------------------------------------------------------
 -- Таблица категорий оборудования
@@ -39,7 +54,6 @@ CREATE TABLE dbo.EquipmentCategories
     Description  NVARCHAR(500) NULL,
     CONSTRAINT PK_EquipmentCategories PRIMARY KEY (CategoryID)
 );
-GO
 
 -- ----------------------------------------------------------------------------
 -- Таблица клиентов
@@ -54,7 +68,6 @@ CREATE TABLE dbo.Clients
     PassportData NVARCHAR(50)  NULL,
     CONSTRAINT PK_Clients PRIMARY KEY (ClientID)
 );
-GO
 
 -- ----------------------------------------------------------------------------
 -- Таблица оборудования
@@ -71,7 +84,6 @@ CREATE TABLE dbo.Equipment
     CONSTRAINT FK_Equipment_Categories FOREIGN KEY (CategoryID)
         REFERENCES dbo.EquipmentCategories (CategoryID)
 );
-GO
 
 -- ----------------------------------------------------------------------------
 -- Таблица аренд
@@ -89,7 +101,6 @@ CREATE TABLE dbo.Rentals
     CONSTRAINT FK_Rentals_Clients FOREIGN KEY (ClientID)
         REFERENCES dbo.Clients (ClientID)
 );
-GO
 
 -- ----------------------------------------------------------------------------
 -- Таблица позиций аренды (оборудование в конкретной аренде)
@@ -106,7 +117,6 @@ CREATE TABLE dbo.RentalItems
     CONSTRAINT FK_RentalItems_Equipment FOREIGN KEY (EquipmentID)
         REFERENCES dbo.Equipment (EquipmentID)
 );
-GO
 
 -- ----------------------------------------------------------------------------
 -- Таблица платежей
@@ -122,7 +132,6 @@ CREATE TABLE dbo.Payments
     CONSTRAINT FK_Payments_Rentals FOREIGN KEY (RentalID)
         REFERENCES dbo.Rentals (RentalID)
 );
-GO
 
 -- ----------------------------------------------------------------------------
 -- Таблица обслуживания оборудования
@@ -139,7 +148,6 @@ CREATE TABLE dbo.Maintenance
     CONSTRAINT FK_Maintenance_Equipment FOREIGN KEY (EquipmentID)
         REFERENCES dbo.Equipment (EquipmentID)
 );
-GO
 
 -- ============================================================================
 -- ДАННЫЕ (как на фотографиях)
@@ -193,7 +201,6 @@ INSERT INTO dbo.Maintenance (EquipmentID, MaintenanceDate, Description, Cost, St
 (2, '2023-10-05', N'Firmware update',        0.00, N'Completed'),
 (3, '2023-10-12', N'Calibration',         3000.00, N'Completed'),
 (5, '2023-08-20', N'Routine maintenance', 1000.00, N'Completed');
-GO
 
 -- ----------------------------------------------------------------------------
 -- Контрольный запрос: количество строк в каждой таблице
@@ -205,4 +212,3 @@ UNION ALL SELECT N'Rentals',    COUNT(*) FROM dbo.Rentals
 UNION ALL SELECT N'RentalItems',COUNT(*) FROM dbo.RentalItems
 UNION ALL SELECT N'Payments',   COUNT(*) FROM dbo.Payments
 UNION ALL SELECT N'Maintenance',COUNT(*) FROM dbo.Maintenance;
-GO
