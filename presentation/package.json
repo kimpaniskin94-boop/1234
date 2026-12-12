@@ -1,0 +1,12 @@
+{
+  "name": "student-practice-presentation",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Редактируемая презентация для защиты учебной практики",
+  "scripts": {
+    "build": "node generate_presentation.js"
+  },
+  "dependencies": {
+    "pptxgenjs": "^4.0.1"
+  }
+}
