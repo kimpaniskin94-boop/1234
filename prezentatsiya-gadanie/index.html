@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Гадание — презентация</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#1a0f2e;color:#f5efe0;font-family:Calibri,Arial,sans-serif;overflow-x:hidden}
+  .topbar{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px 28px;background:rgba(26,15,46,.92);backdrop-filter:blur(8px);border-bottom:1px solid #d4af37}
+  .topbar b{color:#e8c874;font-family:Georgia,serif;font-size:18px}
+  .topbar span{color:#c9b8e8;font-size:13px}
+  .nav{display:flex;gap:10px;align-items:center}
+  .nav button{background:#2d1b4e;color:#e8c874;border:1px solid #d4af37;border-radius:999px;padding:8px 18px;cursor:pointer;font-size:14px}
+  .nav button:hover{background:#d4af37;color:#1a0f2e}
+  .counter{color:#c9b8e8;font-size:14px;min-width:60px;text-align:center}
+  .slides{padding:90px 20px 40px;max-width:1100px;margin:0 auto}
+  .slide{display:none;background:#2a1e4a;border:1px solid #d4af37;border-radius:20px;padding:36px;margin-bottom:24px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .slide.active{display:block;animation:fade .4s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .kicker{color:#e8c874;text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:bold}
+  h1{font-family:Georgia,serif;font-size:38px;margin:10px 0 6px;color:#f5efe0}
+  .sub{color:#c9b8e8;font-style:italic;margin-bottom:22px;font-size:16px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+  img{width:100%;border-radius:14px;border:3px solid #d4af37;display:block}
+  ul{list-style:none}
+  li{margin-bottom:14px;line-height:1.5;font-size:16px}
+  li::before{content:"✦ ";color:#e8c874}
+  li b{color:#e8c874}
+  .card{background:#1a0f2e;border:1px solid #d4af37;border-radius:14px;padding:20px}
+  .card h3{font-family:Georgia,serif;color:#e8c874;margin-bottom:10px;font-size:19px}
+  .card p{line-height:1.55;font-size:15px;color:#f5efe0;white-space:pre-line}
+  .quote{background:#2d1b4e;border:1px solid #d4af37;border-radius:12px;padding:16px;text-align:center;font-family:Georgia,serif;color:#e8c874;font-size:17px;margin-top:22px}
+  .dots{display:flex;gap:8px;justify-content:center;margin:18px 0}
+  .dots button{width:12px;height:12px;border-radius:50%;border:1px solid #d4af37;background:transparent;cursor:pointer;padding:0}
+  .dots button.on{background:#d4af37}
+  .hint{text-align:center;color:#c9b8e8;font-size:13px;margin-top:8px}
+  @media(max-width:800px){.grid,.grid3{grid-template-columns:1fr}h1{font-size:28px}.slide{padding:22px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div><b>✦ Гадание</b> <span>• язык символов</span></div>
+  <div class="nav">
+    <button onclick="prev()">← Назад</button>
+    <span class="counter" id="counter">1 / 12</span>
+    <button onclick="next()">Вперёд →</button>
+  </div>
+</div>
+
+<div class="slides" id="slides">
+
+  <section class="slide active">
+    <div class="kicker">начнём с главного</div>
+    <h1>Что такое гадание?</h1>
+    <div class="sub">Не магия из кино, а язык символов, на котором мы разговариваем с собой</div>
+    <div class="grid">
+      <ul>
+        <li><b>Гадание —</b> практика поиска ответа через символы: карты, руны, звёзды, сны, числа.</li>
+        <li><b>Это не наука.</b> Гадание не предскажет точную дату и не заменит врача или юриста. Оно помогает увидеть ситуацию под другим углом.</li>
+        <li><b>Зачем гадают?</b> Понять себя, принять решение, получить поддержку в неопределённости, просто — ради атмосферы и интереса.</li>
+      </ul>
+      <img src="img/hero.jpg" alt="Таро, хрустальный шар, луна">
+    </div>
+    <div class="quote">Главный вопрос гадания — не «что будет?», а «что я чувствую и чего хочу на самом деле?»</div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">история</div>
+    <h1>5000 лет вопросов к будущему</h1>
+    <div class="sub">Гадание было в каждой культуре — менялись только инструменты</div>
+    <div class="grid3">
+      <div class="card"><h3>Древний Египет</h3><p>Толкование снов, жрецы, храмы. Сны считали посланиями богов.</p></div>
+      <div class="card"><h3>Китай</h3><p>И-Цзин — «Книга Перемен». 64 гексаграммы, гадание на монетах Инь–Ян.</p></div>
+      <div class="card"><h3>Скандинавия</h3><p>Руны — письменность германцев с I–II века н. э. Позже стали символами судьбы.</p></div>
+      <div class="card"><h3>Европа, XV век</h3><p>Таро сначала — карточная игра. Эзотерическое толкование появилось в XVIII–XIX веках.</p></div>
+      <div class="card"><h3>Сегодня</h3><p>TikTok, Telegram-боты, приложения. Гадание стало частью поп-культуры и самопознания.</p></div>
+      <div class="card"><h3>Важно</h3><p>Единой «древней традиции Таро» не существует: современное гадание собрано из разных эпох и школ.</p></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">инструмент №1</div>
+    <h1>Таро: 78 карт — один сюжет</h1>
+    <div class="sub">Карты не предсказывают, они рассказывают историю</div>
+    <div class="grid">
+      <img src="img/tarot.jpg" alt="Карты Таро">
+      <ul>
+        <li><b>22 Старших аркана —</b> крупные темы: Шут, Маг, Луна, Звезда, Солнце. Путь героя и большие перемены.</li>
+        <li><b>56 Младших аркана —</b> повседневность: чувства, дела, мысли, обстоятельства. Масти: Жезлы, Кубки, Мечи, Пентакли.</li>
+        <li><b>Как читают:</b> вопрос → карты → позиции расклада → связи между картами. Значение рождается из сочетания, а не из одной карты.</li>
+      </ul>
+    </div>
+    <div class="quote">Совет: сначала сформулируй вопрос, потом тяни карты. Без вопроса — просто красивые картинки.</div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">инструмент №2</div>
+    <h1>Руны: 24 знака севера</h1>
+    <div class="sub">Письменность, которая стала языком судьбы</div>
+    <div class="grid">
+      <ul>
+        <li><b>Старший Футарк —</b> 24 руны, три группы (атта) по восемь. Самая древняя система, ~150–800 годы.</li>
+        <li><b>Примеры:</b> Феху — богатство, Уруз — сила, Ансуз — знание, Райдо — путь, Гебо — дар и партнёрство.</li>
+        <li><b>Расклады:</b> одна руна — быстрый совет; три руны — прошлое / настоящее / будущее; Кельтский крест — глубокий разбор.</li>
+      </ul>
+      <img src="img/runes.jpg" alt="Руны">
+    </div>
+    <div class="quote">Руны вытягивают из мешочка или бросают на ткань — случайность считается знаком.</div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">инструмент №3</div>
+    <h1>Астрология и нумерология</h1>
+    <div class="sub">Когда ответ ищут в звёздах и числах</div>
+    <div class="grid">
+      <img src="img/astro.jpg" alt="Зодиак">
+      <div>
+        <div class="card" style="margin-bottom:14px"><h3>Астрология</h3><p>Планеты, знаки зодиака, натальная карта по дате и времени рождения. Вопросы: характер, совместимость, периоды жизни.</p></div>
+        <div class="card"><h3>Нумерология</h3><p>Числа даты рождения: число жизненного пути, судьбы, имени. Вопросы: предназначение, сильные стороны, циклы.</p></div>
+      </div>
+    </div>
+    <div class="quote">Гороскоп в газете — упрощение. Серьёзная астрология строится на точной карте неба.</div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">инструмент №4</div>
+    <h1>Народные гадания</h1>
+    <div class="sub">То, что делали бабушки — и что до сих пор делают</div>
+    <div class="grid">
+      <div class="grid3" style="grid-template-columns:1fr 1fr">
+        <div class="card"><h3>Кофейная гуща</h3><p>Пьют кофе, переворачивают чашку, читают фигуры на дне. Свободные ассоциации.</p></div>
+        <div class="card"><h3>Воск и вода</h3><p>Льют растопленный воск в воду, смотрят на застывшую форму — что напоминает?</p></div>
+        <div class="card"><h3>Сны и зеркало</h3><p>Сонник, гадание в зеркале в полночь, на суженого, на святки.</p></div>
+        <div class="card"><h3>И-Цзин и Ифа</h3><p>Китай: монеты и 64 гексаграммы. Африка: Ифа на раковинах каури — жреческая традиция.</p></div>
+      </div>
+      <img src="img/folk.jpg" alt="Народное гадание">
+    </div>
+    <div class="quote">Общее у всех народных способов: нет жёсткого «правильного» ответа — важна твоя реакция и ассоциация.</div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">практика</div>
+    <h1>Как проходит гадание: 5 шагов</h1>
+    <div class="sub">От вопроса до толкования — без суеты</div>
+    <div class="grid">
+      <img src="img/ritual.jpg" alt="Ритуал гадания">
+      <ul>
+        <li><b>1. Вопрос.</b> Чётко и конкретно: «Что мне важно учесть при выборе?» вместо «Что будет?».</li>
+        <li><b>2. Настройка.</b> Пауза, дыхание, тишина. Без спешки — иначе ответ будет шумом.</li>
+        <li><b>3. Инструмент.</b> Карты, руны, кости, монеты — что ближе именно тебе.</li>
+        <li><b>4. Расклад.</b> Вытягиваешь / бросаешь / раскладываешь по позициям.</li>
+        <li><b>5. Толкование.</b> Сначала — что чувствуешь ты, потом — что говорит традиция.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">практика</div>
+    <h1>Популярные расклады</h1>
+    <div class="sub">От быстрого ответа до глубокого разбора</div>
+    <div class="grid3">
+      <div class="card"><h3>Одна карта / руна</h3><p>Быстрый ответ на конкретный вопрос.
+
+• Что сейчас главное?
+• На что обратить внимание?
+• Совет на день</p></div>
+      <div class="card"><h3>Три карты / руны</h3><p>Классика жанра.
+
+• Прошлое — корень ситуации
+• Настоящее — что происходит
+• Будущее — куда ведёт курс</p></div>
+      <div class="card"><h3>Кельтский крест</h3><p>10 позиций, самый подробный.
+
+• Ситуация, вызов, основа, прошлое, цель, будущее, ты, окружение, надежды и страхи, итог</p></div>
+    </div>
+    <div class="quote">Чем сложнее расклад — тем важнее вопрос. Не делай «Кельтский крест» ради шутки.</div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">почему мы верим</div>
+    <h1>Психология гадания</h1>
+    <div class="sub">Три эффекта, которые работают на нас</div>
+    <div class="grid3">
+      <div class="card"><h3>Эффект Барнума</h3><p>1948–49, психолог Бертрам Форер: всем студентам раздали одинаковый «личный» гороскоп. Средняя оценка точности — 4,3 из 5.
+
+Общие фразы кажутся очень личными.</p></div>
+      <div class="card"><h3>Подтверждение</h3><p>Сбывшееся запоминаем, несбывшееся — забываем.
+
+«Мне же предсказали!» — работает только на совпадениях. Статистику никто не ведёт.</p></div>
+      <div class="card"><h3>Иллюзия контроля</h3><p>В неопределённости хочется опоры.
+
+Гадание даёт ощущение: «я предупреждён — значит, вооружён». Даже если это просто пауза и поддержка.</p></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">сегодня</div>
+    <h1>Гадание в 2026 году</h1>
+    <div class="sub">От салонов Ленорман — до Telegram-ботов</div>
+    <div class="grid">
+      <ul>
+        <li><b>Соцсети и боты.</b> Ежедневные карты дня, руны в сторис, астроподкасты. Гадание стало привычкой, как погода.</li>
+        <li><b>Самопознание.</b> Многие используют Таро как дневник и инструмент рефлексии, а не как «предсказание».</li>
+        <li><b>Эстетика.</b> Dark academia, witchy-стиль, свечи и кристаллы — гадание как атмосфера и творчество.</li>
+      </ul>
+      <img src="img/hero.jpg" alt="Мистика">
+    </div>
+    <div class="quote">Главный сдвиг: от «скажи, что будет» — к «помоги мне понять, что я хочу».</div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">честно</div>
+    <h1>Польза и границы</h1>
+    <div class="sub">Что гадание может — и чего не может</div>
+    <div class="grid">
+      <div class="card"><h3>✓ Польза</h3><p>• Пауза перед решением
+• Разговор о чувствах через символы
+• Новая точка зрения на ситуацию
+• Творчество и игра воображения
+• Поддержка в трудный момент</p></div>
+      <div class="card"><h3>✕ Границы</h3><p>• Не заменяет врача, юриста, финансиста
+• Не даёт точную дату и гарантию
+• Не решает за другого человека
+• Не отменяет факты и ответственность
+
+Правило: гадание — для размышления, решение — за тобой.</p></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">итог</div>
+    <h1>Гадание — это зеркало</h1>
+    <div class="sub">Символы не знают будущего. Они помогают задать себе честные вопросы.</div>
+    <div class="grid">
+      <div>
+        <ul>
+          <li>Таро, руны, звёзды и народные способы — разные языки для одного: понять себя.</li>
+          <li>Сила гадания — не в «предсказании», а в паузе, ассоциации и разговоре с собой.</li>
+          <li>Относись к нему как к игре и рефлексии — и оно будет работать на тебя.</li>
+        </ul>
+        <div class="quote">Вопрос залу: а ты когда-нибудь гадал(а)? Что выпало — и что ты в этом услышал(а)?</div>
+      </div>
+      <img src="img/tarot.jpg" alt="Таро">
+    </div>
+    <p style="color:#c9b8e8;font-size:12px;margin-top:20px">Источники: Википедия «Эффект Барнума»; Lifehacker «Почему умные люди верят в гороскопы»; Ethnomir «Способы гаданий»; SajuWiki «Гадание на рунах». Картинки нарисованы специально для этой презентации. Файл PowerPoint: Gadanie.pptx</p>
+  </section>
+
+</div>
+
+<div class="dots" id="dots"></div>
+<div class="hint">Листай стрелками ← → или кнопками сверху • 12 слайдов</div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const dotsEl=document.getElementById('dots');
+let i=0;
+slides.forEach((_,n)=>{const b=document.createElement('button');b.onclick=()=>go(n);dotsEl.appendChild(b)});
+const dots=[...dotsEl.children];
+function go(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('active',k===i));dots.forEach((d,k)=>d.classList.toggle('on',k===i));document.getElementById('counter').textContent=(i+1)+' / '+slides.length;window.scrollTo({top:0,behavior:'smooth'})}
+function next(){go(i+1)} function prev(){go(i-1)}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')prev()});
+go(0);
+</script>
+</body>
+</html>
